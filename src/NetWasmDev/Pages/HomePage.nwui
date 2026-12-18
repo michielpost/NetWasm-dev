@@ -1,5 +1,6 @@
 @using System
 @using System.IO
+@using System.Text
 @using Markdig
 
 <div class="home-page">
@@ -49,8 +50,127 @@
                 "<a target=\"_blank\" rel=\"noopener noreferrer\" href=",
                 StringComparison.Ordinal);
         projectList = new Template(
-            "<div id=\"projects-content\" class=\"markdown-body\">" + html + "</div>")
+            "<div id=\"projects-content\" class=\"markdown-body\">" + AddResponsiveTables(html) + "</div>")
             .Clone()
             .Root;
     }
+
+    private static string AddResponsiveTables(string html)
+    {
+        const string tableClose = "</table>";
+        var builder = new StringBuilder(html.Length);
+        var position = 0;
+
+        while (true)
+        {
+            var tableStart = html.IndexOf("<table", position, StringComparison.Ordinal);
+            if (tableStart < 0)
+            {
+                builder.Append(html, position, html.Length - position);
+                break;
+            }
+
+            var tableEnd = html.IndexOf(tableClose, tableStart, StringComparison.Ordinal);
+            if (tableEnd < 0)
+            {
+                builder.Append(html, position, html.Length - position);
+                break;
+            }
+
+            builder.Append(html, position, tableStart - position);
+            builder.Append("<div class=\"table-wrap\">");
+            builder.Append(AddCellLabels(
+                html.Substring(tableStart, tableEnd + tableClose.Length - tableStart)));
+            builder.Append("</div>");
+            position = tableEnd + tableClose.Length;
+        }
+
+        return builder.ToString();
+    }
+
+    private static string AddCellLabels(string tableHtml)
+    {
+        var labels = new List<string>();
+        var theadStart = tableHtml.IndexOf("<thead", StringComparison.Ordinal);
+        var theadEnd = tableHtml.IndexOf("</thead>", StringComparison.Ordinal);
+        if (theadStart >= 0 && theadEnd > theadStart)
+        {
+            var cursor = theadStart;
+            while (true)
+            {
+                var thStart = tableHtml.IndexOf("<th", cursor, StringComparison.Ordinal);
+                if (thStart < 0 || thStart > theadEnd)
+                    break;
+
+                var contentStart = tableHtml.IndexOf('>', thStart) + 1;
+                var thEnd = tableHtml.IndexOf("</th>", contentStart, StringComparison.Ordinal);
+                if (thEnd < 0 || thEnd > theadEnd)
+                    break;
+
+                labels.Add(StripTags(tableHtml.Substring(contentStart, thEnd - contentStart)).Trim());
+                cursor = thEnd + "</th>".Length;
+            }
+        }
+
+        var tbodyStart = tableHtml.IndexOf("<tbody", StringComparison.Ordinal);
+        if (labels.Count == 0 || tbodyStart < 0)
+            return tableHtml;
+
+        var builder = new StringBuilder(tableHtml.Length + labels.Count * 16);
+        builder.Append(tableHtml, 0, tbodyStart);
+
+        var position = tbodyStart;
+        var cellIndex = 0;
+        while (true)
+        {
+            var tdStart = tableHtml.IndexOf("<td", position, StringComparison.Ordinal);
+            if (tdStart < 0)
+            {
+                builder.Append(tableHtml, position, tableHtml.Length - position);
+                break;
+            }
+
+            var tagEnd = tableHtml.IndexOf('>', tdStart);
+            if (tagEnd < 0)
+            {
+                builder.Append(tableHtml, position, tableHtml.Length - position);
+                break;
+            }
+
+            builder.Append(tableHtml, position, tdStart - position);
+            builder.Append("<td data-label=\"");
+            builder.Append(EscapeAttribute(labels[cellIndex % labels.Count]));
+            builder.Append('"');
+            builder.Append(tableHtml, tdStart + 3, tagEnd - (tdStart + 3));
+            builder.Append('>');
+            position = tagEnd + 1;
+            cellIndex++;
+        }
+
+        return builder.ToString();
+    }
+
+    private static string StripTags(string value)
+    {
+        var builder = new StringBuilder(value.Length);
+        var insideTag = false;
+        foreach (var c in value)
+        {
+            if (c == '<')
+                insideTag = true;
+            else if (c == '>')
+                insideTag = false;
+            else if (!insideTag)
+                builder.Append(c);
+        }
+
+        return builder.ToString();
+    }
+
+    private static string EscapeAttribute(string value) =>
+        value
+            .Replace("&", "&amp;")
+            .Replace("\"", "&quot;")
+            .Replace("<", "&lt;")
+            .Replace(">", "&gt;");
 }

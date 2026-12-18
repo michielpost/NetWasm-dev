@@ -67,8 +67,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .markdown-body code { padding: .15rem .35rem; background: var(--surface-muted); color: var(--text); font-size: .9em; }
 .markdown-body pre { overflow-x: auto; padding: 1rem; background: var(--text); }
 .markdown-body pre code { padding: 0; background: transparent; color: #ffffff; }
-.markdown-body table { width: 100%; border-collapse: collapse; }
-.markdown-body th, .markdown-body td { padding: .75rem; border-bottom: 1px solid var(--border); text-align: left; }
+.markdown-body .table-wrap { margin: 1.25rem 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.markdown-body table { width: 100%; min-width: 34rem; border-collapse: collapse; }
+.markdown-body th, .markdown-body td { padding: .75rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
 .markdown-body th { color: var(--text); }
 .markdown-body hr { margin: 2rem 0; border: 0; border-top: 1px solid var(--border); }
 .markdown-body img { max-width: 100%; }
@@ -89,6 +90,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .contribute-copy { flex-basis: 100%; }
   .projects { padding: 1.75rem 0 3rem; }
   .markdown-body { padding: 1.25rem; }
+  .markdown-body .table-wrap { overflow-x: visible; }
+  .markdown-body table { min-width: 0; }
+  .markdown-body table, .markdown-body tbody, .markdown-body tr, .markdown-body td { display: block; }
+  .markdown-body thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .markdown-body tbody { display: grid; gap: 1rem; }
+  .markdown-body tbody tr { display: grid; gap: .75rem; padding: 1rem; border: 1px solid var(--text); }
+  .markdown-body tbody td { padding: 0; border: 0; overflow-wrap: anywhere; }
+  .markdown-body tbody td::before { content: attr(data-label); display: block; margin-bottom: .15rem; color: var(--muted); font-size: .65rem; font-weight: 700; letter-spacing: .12em; line-height: 1.4; text-transform: uppercase; }
+  .markdown-body tbody td:first-child { font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+  .markdown-body tbody td:first-child::before { display: none; }
   .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: .35rem; padding-block: 1rem; }
 }
 
