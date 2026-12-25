@@ -35,11 +35,23 @@ public sealed class App : Component
                 Class("site-footer"),
                 Div(
                     Class("footer-inner"),
-                    Span("Built with NetWasm and NetWasm.UI."),
+                    Span(
+                        "Built with NetWasm and NetWasm.UI. ",
+                        CommitLink()),
                     A(
                         Href(ProjectLinks.Repository),
                         Attr("target", "_blank"),
                         Attr("rel", "noopener noreferrer"),
                         "GitHub",
                         Span(Attr("aria-hidden", "true"), " ↗")))));
+
+    private static Node CommitLink() =>
+        BuildInfo.GitCommit == "unknown"
+            ? Span(Class("footer-commit"), BuildInfo.GitCommit)
+            : A(
+                Class("footer-commit"),
+                Href(ProjectLinks.Commit(BuildInfo.GitCommit)),
+                Attr("target", "_blank"),
+                Attr("rel", "noopener noreferrer"),
+                BuildInfo.GitCommit);
 }

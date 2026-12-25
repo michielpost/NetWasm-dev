@@ -77,5 +77,31 @@
   <ItemGroup>
     <EmbeddedResource Include="..\..\Projects.md" LogicalName="projects.md" />
   </ItemGroup>
+
+  <!-- Captures the short git commit hash at compile time so the footer can show which build is deployed.
+       Set the GitCommitHash property or environment variable to override; falls back to "unknown" without git. -->
+  <Target Name="SetGitCommitHash" BeforeTargets="BeforeCompile">
+    <Exec Condition="'$(GitCommitHash)' == ''" Command="git rev-parse --short HEAD" ConsoleToMSBuild="true" IgnoreExitCode="true" StandardOutputImportance="low" StandardErrorImportance="low">
+      <Output TaskParameter="ConsoleOutput" PropertyName="_GitCommitOutput" />
+      <Output TaskParameter="ExitCode" PropertyName="_GitCommitExitCode" />
+    </Exec>
+    <PropertyGroup Condition="'$(GitCommitHash)' == ''">
+      <GitCommitHash Condition="'$(_GitCommitExitCode)' == '0'">$([System.String]::Copy('$(_GitCommitOutput)').Trim())</GitCommitHash>
+      <GitCommitHash Condition="'$(GitCommitHash)' == ''">unknown</GitCommitHash>
+    </PropertyGroup>
+    <ItemGroup>
+      <_BuildInfoLine Include="namespace NetWasmDev%3B" />
+      <_BuildInfoLine Include=" " />
+      <_BuildInfoLine Include="internal static class BuildInfo" />
+      <_BuildInfoLine Include="{" />
+      <_BuildInfoLine Include="    public const string GitCommit = &quot;$(GitCommitHash)&quot;%3B" />
+      <_BuildInfoLine Include="}" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(IntermediateOutputPath)BuildInfo.g.cs" Lines="@(_BuildInfoLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)BuildInfo.g.cs" />
+      <FileWrites Include="$(IntermediateOutputPath)BuildInfo.g.cs" />
+    </ItemGroup>
+  </Target>
 </Project>
 

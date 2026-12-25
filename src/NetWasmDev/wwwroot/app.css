@@ -77,6 +77,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .footer-inner { min-height: 4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .75rem; }
 .footer-inner a { display: inline-flex; align-items: center; gap: .3rem; color: var(--text); font-weight: 700; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
 .footer-inner a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.footer-inner .footer-commit { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.footer-inner a.footer-commit { color: var(--muted); }
+.footer-inner a.footer-commit:hover { color: var(--text); }
 
 @media (max-width: 48rem) {
   .header-inner, .footer-inner, .home-page { width: min(100% - 2rem, 64rem); }
