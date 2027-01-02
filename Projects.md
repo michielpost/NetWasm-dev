@@ -21,6 +21,7 @@ A curated list of projects, UI libraries, samples and demos built with or for [N
 | [materialwasm](https://pearlve.github.io/materialwasm/) | `Pearlve` | Material Design 3 component library in C# for NetWasm, with a responsive demo site. | [🔗](https://github.com/Pearlve/materialwasm) |
 | [FUI-CS](https://fui-cs-demo.effindom.dev/) | `EffinDOM` | EffinDOM's canvas UI toolkit for C#, with a retained mode renderer. Every page of the live demo is C# code running on WebAssembly through NetWasm. | [🔗](https://github.com/zion-sati/fui-cs) |
 | [NetWasm.UI.Contrib.Virtualization](https://ahazelwood.github.io/NetWasm.UI.Contrib.Virtualization/) | `ahazelwood` | Virtual lists, grids and masonry for NetWasm.UI: an opt-in community package that renders only what is in view and holds still. Each demo page shows a live example next to its source. | [🔗](https://github.com/ahazelwood/NetWasm.UI.Contrib.Virtualization) |
+| [CuiSharp](https://slaveoftime.github.io/CuiSharp/) | `slaveOftime` | Native desktop UI in plain C#, binding the C99 CUI immediate-mode engine with 200+ components, analyzers and NativeAOT. Its MSBuild SDK and project template use NetWasm as a publish target alongside desktop and WebAssembly, so one project ships to all three. | [🔗](https://github.com/slaveOftime/CuiSharp) |
 
 ## Cool samples and demo's
 
